@@ -1,0 +1,262 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+:root{
+  --paper:#FCFCFB; --alt:#F1F3F1; --ink:#131417; --muted:#64676B;
+  --rule:#DEE0DD; --mark:#FFE870; --mark-ink:#131417;
+  --flag:#C0341B; --flag-bg:#FBEFEC;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --col:44rem;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121316; --alt:#191B1F; --ink:#EDEDEA; --muted:#94979C;
+  --rule:#2A2D33; --mark:#5E4E05; --mark-ink:#FFF3BC; --flag:#F0785C; --flag-bg:#26170F;}}
+:root[data-theme="dark"]{
+  --paper:#121316; --alt:#191B1F; --ink:#EDEDEA; --muted:#94979C;
+  --rule:#2A2D33; --mark:#5E4E05; --mark-ink:#FFF3BC; --flag:#F0785C; --flag-bg:#26170F;}
+
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+  font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:4rem}
+.wrap{max-width:var(--col); margin:0 auto; padding:0 1.4rem}
+p{margin:0 0 1.1em} strong{font-weight:700}
+:focus-visible{outline:3px solid var(--flag); outline-offset:3px}
+h1,h2,h3,.btn,.eyebrow{font-family:var(--display)}
+h1{font-size:clamp(2.2rem,8.4vw,4rem); line-height:.92; font-weight:800; letter-spacing:-.038em;
+  text-transform:uppercase; margin:.2em 0 .35em; text-wrap:balance}
+h2{font-size:clamp(1.42rem,4.4vw,1.95rem); line-height:1.15; font-weight:700; letter-spacing:-.022em;
+  margin:2.4em 0 .65em; text-wrap:balance}
+h3{font-size:1.05rem; font-weight:700; margin:2em 0 .7em}
+mark{background:linear-gradient(180deg,transparent 8%,var(--mark) 8%,var(--mark) 88%,transparent 88%);
+  color:var(--mark-ink); padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.eyebrow{font-family:var(--mono); font-size:.7rem; letter-spacing:.17em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12em}
+
+.top{background:var(--ink); color:#FBFBF9; padding:.55rem 1.2rem; text-align:center}
+.top span{font-family:var(--display); font-weight:800; font-size:.74rem; letter-spacing:.24em; text-transform:uppercase}
+.hero{border-bottom:1px solid var(--rule); padding:1.6rem 0 2.2rem}
+.hero .who{font-family:var(--mono); font-size:.72rem; line-height:1.5; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 .3em}
+.sub{font-family:var(--display); font-weight:600; font-size:clamp(1.02rem,3.7vw,1.32rem);
+  line-height:1.3; margin:0 0 1em; text-wrap:balance}
+.without{font-size:.93rem; color:var(--muted); border-left:3px solid var(--mark); padding-left:.9rem; margin-bottom:1.4rem}
+.without strong{color:var(--ink)}
+
+.band{background:var(--alt); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:2.6rem 0; margin:2.8rem 0}
+.band h2{margin-top:0}
+.band-flag{background:var(--flag-bg); border-color:color-mix(in srgb,var(--flag) 30%,transparent)}
+
+.calls{display:grid; gap:.85rem; margin:1.5rem 0; counter-reset:c}
+.call{border:1px solid var(--rule); background:var(--paper); border-radius:4px; padding:1.15rem 1.2rem;
+  display:grid; grid-template-columns:2.1rem 1fr; gap:.9rem; align-items:start}
+.call::before{counter-increment:c; content:counter(c); font-family:var(--mono); font-weight:700;
+  font-size:1.5rem; color:var(--mark-ink); background:var(--mark); width:2.1rem; height:2.1rem;
+  display:grid; place-items:center; border-radius:3px; font-size:.95rem}
+.call b{font-family:var(--display); font-weight:800; display:block; font-size:1.02rem; letter-spacing:-.012em; margin-bottom:.2rem}
+.call span{font-size:.95rem; color:var(--muted)}
+
+.planos{display:grid; gap:1rem; margin:1.8rem 0}
+@media(min-width:720px){.planos{grid-template-columns:repeat(3,1fr); align-items:start}}
+.plano{border:1px solid var(--rule); border-radius:5px; background:var(--paper); padding:1.4rem 1.25rem;
+  display:flex; flex-direction:column}
+.plano.destaque{border:2px solid var(--ink); box-shadow:0 14px 34px -22px rgba(0,0,0,.4)}
+.plano .tag{font-family:var(--mono); font-size:.63rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:.5rem}
+.plano.destaque .tag{background:var(--mark); color:var(--mark-ink); display:inline-block;
+  padding:.2rem .45rem; border-radius:2px; align-self:flex-start}
+.plano h3{font-family:var(--display); font-weight:800; font-size:1.2rem; margin:.1rem 0 .55rem; letter-spacing:-.02em}
+.plano .preco{font-family:var(--display); font-weight:800; font-size:1.95rem; letter-spacing:-.035em; line-height:1}
+.plano .cond{font-family:var(--mono); font-size:.72rem; color:var(--muted); margin:.35rem 0 1rem}
+.plano ul{list-style:none; margin:0 0 1.2rem; padding:0; display:grid; gap:.5rem; font-size:.93rem; line-height:1.45}
+.plano li{display:grid; grid-template-columns:1.1rem 1fr; gap:.5rem}
+.plano li i{font-style:normal; color:var(--flag); font-weight:700}
+.plano .btn{margin-top:auto}
+
+.btn{display:block; text-align:center; background:var(--ink); color:var(--paper); font-weight:800;
+  font-size:.92rem; letter-spacing:.01em; padding:.95rem 1rem; border-radius:3px; text-decoration:none;
+  text-transform:uppercase}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--ink)}
+.btn-note{font-family:var(--mono); font-size:.73rem; color:var(--muted); text-align:center; margin:.6rem 0 0}
+.cta-wide{margin:2.4rem 0}
+.cta-wide .btn{font-size:1.04rem; padding:1.1rem}
+
+.horas{border:1px solid var(--rule); border-radius:5px; overflow:hidden; margin:1.6rem 0}
+.horas-top{background:var(--ink); color:#FBFBF9; padding:.8rem 1.2rem; font-family:var(--mono);
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase}
+.horas table{width:100%; border-collapse:collapse; font-size:.95rem}
+.horas td{padding:.85rem 1.2rem; border-bottom:1px solid var(--rule)}
+.horas tr:last-child td{border-bottom:none}
+.horas td:first-child{font-family:var(--display); font-weight:700}
+.horas td:last-child{text-align:right; font-family:var(--mono); font-weight:500; white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.horas .best td{background:var(--alt)}
+
+.nope{display:grid; gap:.85rem; margin:1.3rem 0}
+.nope div{border-left:3px solid var(--flag); padding-left:.95rem; font-size:.98rem}
+
+.faq{border-top:1px solid var(--rule); margin-top:1.2rem}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{font-family:var(--display); font-weight:700; font-size:.98rem; padding:.95rem 0; cursor:pointer;
+  list-style:none; display:flex; justify-content:space-between; gap:1rem; align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; font-family:var(--mono); color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 0 1rem; font-size:.97rem; color:var(--muted)}
+</style>
+
+<div class="top"><span>Passo 2 · para quem já leu o Arquiteto de Contexto</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="who">Vagas limitadas · turma fechada</p>
+    <h1>Mesa<br>Comercial</h1>
+    <p class="sub">Você monta o funil em 14 dias. E depois senta numa mesa com quem faz isso todo dia — levando o que você está vendendo de verdade.</p>
+    <p class="without"><strong>Sem</strong> curso solto · <strong>sem</strong> comunidade morta · <strong>sem</strong> call genérica de dúvidas. Você traz a sua conta, a sua proposta e a sua oferta.</p>
+    <a class="btn" href="#planos">Ver as formas de entrar</a>
+    <p class="btn-note">a partir de 12× R$497</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>Ter o método não é o problema. Executar sozinho é.</h2>
+
+  <p class="lede">Você leu o livro. Talvez tenha instalado a operação, montado a memória do primeiro cliente e até rodado uma campanha.</p>
+
+  <p>E aí trava num lugar previsível: <mark>a hora de cobrar por isso.</mark></p>
+
+  <p>A proposta fica pronta e você não manda. O preço você escreve e apaga. A conversa com o cliente você ensaia no chuveiro e não puxa na reunião. E o funil que você construiu fica rodando pra ninguém, porque ninguém sabe que ele existe.</p>
+
+  <p>Não é falta de conhecimento. É que <strong>ninguém nunca olhou pro seu caso com você.</strong></p>
+
+  <h2>O que a Mesa Comercial é</h2>
+
+  <p>Os mesmos 14 dias do sprint — construir o funil inteiro, do diagnóstico à campanha no ar — mais <strong>três encontros semanais</strong> onde você chega com o que está vendendo naquele momento.</p>
+
+  <p>Pode ser o seu serviço. Pode ser o produto do seu cliente. Pode ser uma oferta que você ainda nem sabe se fecha em pé.</p>
+
+  <div class="calls">
+    <div class="call"><div><b>Estratégia de marketing e comercial</b><span>O que você vende, pra quem, por quanto, e em que ordem. Sai daqui com a oferta redesenhada e o caminho até o dinheiro desenhado.</span></div></div>
+    <div class="call"><div><b>Isca de captura com IA, construída ao vivo</b><span>A gente monta na tela, junto, uma isca do tipo diagnóstico — igual à que roda aqui dentro. Você sai da call com ela funcionando, não com anotação de como fazer.</span></div></div>
+    <div class="call"><div><b>A venda</b><span>Proposta revisada linha a linha antes de você mandar, e ensaio da call de fechamento. Inclusive a parte que ninguém treina: o que responder quando o cliente pergunta o preço no primeiro minuto.</span></div></div>
+  </div>
+
+  <p><strong>Você sai com uma isca rodando.</strong> Isso é ativo, não reunião — e é a diferença entre esperar cliente aparecer e ter de onde tirar.</p>
+</main>
+
+<section class="band" id="planos">
+  <div class="wrap">
+    <p class="eyebrow">Três formas de entrar</p>
+    <h2 style="margin-top:.3em">Escolha pelo que você precisa agora</h2>
+
+    <div class="planos">
+
+      <div class="plano">
+        <div class="tag">Sozinho</div>
+        <h3>Funil do Zero</h3>
+        <div class="preco">R$ 1.997</div>
+        <div class="cond">à vista ou 12× R$197</div>
+        <ul>
+          <li><i>✓</i> Sprint gravado de 14 dias</li>
+          <li><i>✓</i> Destravamento diário</li>
+          <li><i>✓</i> Comunidade</li>
+          <li><i>✓</i> Módulo comercial</li>
+        </ul>
+        <a class="btn ghost" href="【CHECKOUT-1997】">Entrar</a>
+      </div>
+
+      <div class="plano destaque">
+        <div class="tag">Mais escolhido</div>
+        <h3>Mesa Comercial</h3>
+        <div class="preco">R$ 4.997</div>
+        <div class="cond">à vista ou 12× R$497</div>
+        <ul>
+          <li><i>✓</i> Tudo do Funil do Zero</li>
+          <li><i>✓</i> <strong>3 calls semanais</strong> em grupo</li>
+          <li><i>✓</i> Sua proposta revisada</li>
+          <li><i>✓</i> Isca de captura construída ao vivo</li>
+          <li><i>✓</i> Ensaio da call de fechamento</li>
+        </ul>
+        <a class="btn" href="【CHECKOUT-4997】">Quero a Mesa</a>
+      </div>
+
+      <div class="plano">
+        <div class="tag">Contínuo</div>
+        <h3>Operação Assistida</h3>
+        <div class="preco">R$ 5.000</div>
+        <div class="cond">por mês · sem fidelidade</div>
+        <ul>
+          <li><i>✓</i> Mesa aberta toda semana</li>
+          <li><i>✓</i> Revisão contínua de oferta e funil</li>
+          <li><i>✓</i> Leitura mensal dos seus números</li>
+          <li><i>✓</i> <strong>8h de desenvolvimento inclusas</strong></li>
+          <li><i>✓</i> Prioridade na fila de build</li>
+        </ul>
+        <a class="btn ghost" href="【CHECKOUT-5000】">Falar sobre</a>
+      </div>
+
+    </div>
+
+    <p class="btn-note" style="text-align:left">Quem entra na Mesa e depois assina a Operação Assistida tem o valor da Mesa abatido no primeiro mês.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>E quando precisa construir alguma coisa</h2>
+
+  <p>Chega uma hora em que o gargalo deixa de ser estratégia e vira <strong>coisa pra montar</strong>: uma integração que não existe, um painel que lê os números de três lugares, um agente que precisa falar com um sistema que ninguém documentou.</p>
+
+  <p>Você não precisa aprender a fazer isso. <mark>Você compra a hora de quem faz.</mark></p>
+
+  <div class="horas">
+    <div class="horas-top">Horas de desenvolvimento</div>
+    <table>
+      <tr><td>Avulsa</td><td>R$ 390 / hora</td></tr>
+      <tr class="best"><td>Bloco de 10h</td><td>R$ 3.490 · R$349/h</td></tr>
+      <tr><td>Bloco de 30h</td><td>R$ 9.270 · R$309/h</td></tr>
+      <tr><td>Dentro da Operação Assistida</td><td>8h/mês inclusas · R$290/h a mais</td></tr>
+    </table>
+  </div>
+
+  <p class="btn-note" style="text-align:left">Blocos não expiram. Escopo definido antes de começar, e a gente só puxa hora com o seu aceite.</p>
+
+  <h3>O que costuma sair daqui</h3>
+  <p>Integração de CRM com o que você usa · painel de comando lendo Meta, Google e pagamento · isca de captura sob medida · agente conectado por MCP a uma ferramenta específica · automação que a plataforma pronta não cobre.</p>
+</section>
+
+<section class="band band-flag">
+  <div class="wrap">
+    <h2 style="margin-top:0">Pra quem isso não serve</h2>
+    <div class="nope">
+      <div><strong>Pra quem não leu o livro.</strong> A Mesa começa de onde ele termina. Sem isso, você paga R$4.997 pra ouvir o que custa R$27.</div>
+      <div><strong>Pra quem não tem nenhum cliente nem intenção de prospectar.</strong> Você vai trazer casos reais pras calls. Sem caso, não tem mesa.</div>
+      <div><strong>Pra quem quer que alguém execute no lugar dele.</strong> Aqui a gente senta do lado. Quem faz é você — e é isso que faz você conseguir repetir sem mim.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Perguntas</h2>
+  <div class="faq">
+    <details><summary>As calls são individuais?</summary><div class="a">Não, são em grupo e com vaga limitada. É de propósito: metade do valor está em ver o caso do outro, que quase sempre é parecido com o seu e você não tinha percebido.</div></details>
+    <details><summary>E se eu não conseguir ir numa call?</summary><div class="a">Ficam gravadas. Mas quem só assiste tira uma fração — as calls existem pra você trazer o seu caso, não pra assistir o dos outros.</div></details>
+    <details><summary>Posso começar no Funil do Zero e subir depois?</summary><div class="a">Pode. O valor pago é abatido se você subir dentro de 60 dias.</div></details>
+    <details><summary>A Operação Assistida tem fidelidade?</summary><div class="a">Não. Cancela quando quiser, avisando com 30 dias. As horas de desenvolvimento já compradas continuam suas.</div></details>
+    <details><summary>Como funcionam as horas de desenvolvimento?</summary><div class="a">Você descreve o que precisa, a gente devolve o escopo e a estimativa. Só começa depois do seu aceite, e o que sobrar do bloco fica pra próxima.</div></details>
+    <details><summary>Vocês assinam NDA?</summary><div class="a">Assinamos. Boa parte do que a gente faz roda dentro de operação de cliente, então isso é rotina aqui.</div></details>
+  </div>
+
+  <div class="cta-wide">
+    <a class="btn" href="#planos">Escolher como entrar</a>
+    <p class="btn-note">Turma fechada · vagas limitadas pelas calls</p>
+  </div>
+</section>
